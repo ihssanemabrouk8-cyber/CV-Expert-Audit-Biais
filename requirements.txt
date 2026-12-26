@@ -1,4 +1,4 @@
-# L'application (python app.py) n'a besoin d'AUCUNE bibliothèque : elle n'utilise que la bibliothèque standard de Python.
+# L'application (python app.py) n'a besoin d'AUCUNE bibliothèque : Tkinter est fourni avec Python.
 # Les lignes ci-dessous servent uniquement à main.py (figures, CSV) et aux tests.
 pandas>=2.0
 matplotlib>=3.7

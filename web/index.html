@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Expert · Audit de biais</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M32 14l16 6v12c0 10-8 16-16 20-8-4-16-10-16-20V20z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="layout">
+
+  <aside class="side">
+    <div class="brand">
+      <div class="logo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+      <div><div class="brand-name">CV Expert</div><div class="brand-sub">Audit de biais</div></div>
+    </div>
+    <nav id="nav" aria-label="Navigation principale"></nav>
+    <div class="side-foot"><strong>Fondements de l'IA</strong>Système expert à base de règles<br>Chaînage avant et arrière</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div><h1 id="page-title"></h1><p id="page-sub"></p></div>
+      <div class="top-actions">
+      <div class="status" id="status" title="Connexion au serveur local"><i></i><span>Serveur actif</span></div>
+      <button class="icon-btn" id="btn-theme" type="button" aria-label="Basculer le thème clair / sombre" title="Thème clair / sombre"></button>
+      <div class="biasbar" title="Ces interrupteurs ajoutent des règles discriminatoires au système testé">
+        <div class="biasbar-title">Système testé <span id="sys-pill" class="pill"></span></div>
+        <div class="switches" id="switches"></div>
+        <button class="btn ghost small" id="btn-reset">Réinitialiser</button>
+      </div>
+      </div>
+    </header>
+
+    <main class="content" id="contenu" tabindex="-1">
+
+      <!-- ===================== ACCUEIL ===================== -->
+      <section id="page-accueil" class="page">
+        <div class="home-hero">
+          <div class="hh-text">
+            <span class="eyebrow">Projet « Fondements de l'IA »</span>
+            <h2>Un système expert qui trie les CV,<br>et qui prouve s'il est <em>équitable</em>.</h2>
+            <p>CV Expert applique des règles <code>SI ... ALORS ...</code> pour décider d'un candidat (accepté, entretien, refusé), explique chaque décision pas à pas, puis audite le système pour détecter toute discrimination par l'âge, le genre ou le code postal.</p>
+            <div class="hh-cta">
+              <a class="btn primary" href="#evaluer">Évaluer un candidat</a>
+              <a class="btn" href="#audit">Lancer l'audit de biais</a>
+              <a class="btn ghost" href="#aide">Voir le mode d'emploi</a>
+            </div>
+          </div>
+          <div class="hh-demo card" id="home-demo" aria-live="polite"></div>
+        </div>
+
+        <div class="hstats" id="hstats"></div>
+
+        <h3 class="sec-title">Ce que fait l'application</h3>
+        <div class="features" id="features"></div>
+
+        <h3 class="sec-title">Comment ça marche</h3>
+        <div class="flow" id="flow"></div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card"><h3>Pourquoi un système expert ?</h3>
+            <ul class="tick">
+              <li><b>Explicable</b> : chaque décision a un arbre de preuve et une liste de règles déclenchées.</li>
+              <li><b>Auditable</b> : on peut mesurer l'équité (règle des 80 %, test contrefactuel).</li>
+              <li><b>Démonstratif</b> : trois interrupteurs ajoutent des règles biaisées pour montrer ce qu'un audit détecte.</li>
+            </ul></div>
+          <div class="card"><h3>Technologies</h3>
+            <div class="techs"><span>Python (bibliothèque standard)</span><span>Serveur HTTP local</span><span>HTML / CSS / JavaScript natifs</span><span>Graphiques SVG</span><span>pytest · 23 tests</span><span>Données 100 % fictives</span></div>
+            <p class="note" style="margin-top:12px">Aucune installation : <code>python app.py</code> suffit.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================== ÉVALUER ===================== -->
+      <section id="page-evaluer" class="page">
+        <div class="grid-eval">
+          <div class="card">
+            <h3>Profil du candidat</h3>
+            <p class="sub">Données fictives. La décision se met à jour à chaque modification.</p>
+            <div class="lbl">Profils prêts à l'emploi</div>
+            <div class="presets" id="presets"></div>
+
+            <div class="field"><label>Genre</label><div class="seg" id="seg-genre"></div></div>
+            <div class="field"><label>Âge <output id="out-age"></output></label><input type="range" id="in-age" min="20" max="65" value="35"></div>
+            <div class="field"><label>Zone (code postal)</label><div class="seg" id="seg-zone"></div></div>
+            <div class="field"><label>Niveau d'études (Bac + n)</label><select id="in-bac"></select></div>
+            <div class="field"><label>Expérience <output id="out-exp"></output></label><input type="range" id="in-exp" min="0" max="30" value="4"></div>
+            <div class="field"><label>Compétences clés du poste</label><div class="chips" id="chips-cles"></div></div>
+            <div class="field"><label>Autres compétences</label><div class="chips" id="chips-autres"></div></div>
+            <div class="field" style="margin-bottom:0"><label>Langues</label><div class="chips" id="chips-langues"></div></div>
+          </div>
+
+          <div>
+            <div class="hero" id="hero"></div>
+            <div id="banner"></div>
+            <div class="actions-row">
+              <button class="btn small" id="btn-copy" type="button"></button>
+              <button class="btn small" id="btn-print-eval" type="button"></button>
+            </div>
+            <div class="history" id="history" hidden></div>
+            <div class="card" style="margin-top:20px">
+              <h3>Raisonnement du système expert</h3>
+              <p class="sub">Chaque décision est entièrement traçable : c'est la force de l'approche symbolique.</p>
+              <div class="facts" id="facts"></div>
+              <div class="tabs" id="tabs-eval" role="tablist">
+                <button class="on" data-pane="preuve">Pourquoi cette décision ?</button>
+                <button data-pane="trace">Règles déclenchées</button>
+                <button data-pane="mieux">Pourquoi pas mieux ?</button>
+              </div>
+              <div class="tabpane on" id="pane-preuve"></div>
+              <div class="tabpane" id="pane-trace"></div>
+              <div class="tabpane" id="pane-mieux"></div>
+              <div class="footstats" id="footstats"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== AUDIT ===================== -->
+      <section id="page-audit" class="page">
+        <div class="toolbar">
+          <div class="f"><label for="in-n">Candidats fictifs</label>
+            <select id="in-n"><option>500</option><option>1000</option><option>2000</option><option selected>3000</option><option>5000</option></select></div>
+          <div class="f"><label for="in-seed">Graine aléatoire</label><input type="number" id="in-seed" value="42" min="0"></div>
+          <div class="f"><label>Issue analysée</label><div class="seg" id="seg-issue" style="width:min(390px,100%)"></div></div>
+          <div class="sp"></div>
+          <button class="btn" id="btn-print" type="button"></button>
+          <button class="btn" id="btn-export"></button>
+          <button class="btn primary" id="btn-audit"></button>
+        </div>
+
+        <div class="verdict ok" id="verdict" role="status" aria-live="polite"></div>
+        <div class="kpis" id="kpis"></div>
+
+        <div class="grid-2">
+          <div class="card"><h3>Taux par groupe</h3><p class="sub" id="sub-taux"></p><div class="legend" id="legend1"></div><div class="chart" id="chart-taux"></div></div>
+          <div class="card"><h3>Ratio d'impact disproportionné (DI)</h3><p class="sub">Taux du groupe défavorisé ÷ taux du groupe privilégié. Zone verte : entre 0,8 et 1,25.</p><div class="legend" id="legend2"></div><div id="gauges"></div></div>
+        </div>
+
+        <div class="grid-2b" style="margin-top:20px">
+          <div class="card"><h3>Répartition des décisions</h3><p class="sub">Part des candidats acceptés, en entretien ou refusés.</p><div class="donuts" id="donuts"></div><div id="repartition" style="margin-top:14px"></div></div>
+          <div class="card"><h3>Lecture automatique de l'audit</h3><p class="sub">Interprétation générée à partir des résultats.</p><div class="lecture" id="lecture"></div></div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <div class="tabs" id="tabs-audit" role="tablist" style="margin-top:0">
+            <button class="on" data-pane="t80">Règle des 80 %</button>
+            <button data-pane="tcf">Test contrefactuel</button>
+          </div>
+          <div class="tabpane on" id="pane-t80"></div>
+          <div class="tabpane" id="pane-tcf"></div>
+        </div>
+      </section>
+
+      <!-- ===================== RÈGLES ===================== -->
+      <section id="page-regles" class="page">
+        <div class="rsum" id="rsum"></div>
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:14px">
+            <div class="f"><label for="in-cat">Catégorie</label><select id="in-cat"></select></div>
+            <div class="f"><label for="in-rech">Recherche</label><input type="search" id="in-rech" placeholder="id ou mot-clé" style="width:220px"></div>
+            <div class="sp"></div>
+            <div id="regles-info" class="note" style="margin:0"></div>
+          </div>
+          <div class="tablewrap tall"><table><thead><tr>
+            <th class="sortable" data-k="id">Id</th><th class="sortable" data-k="etape">Étape</th><th class="sortable num" data-k="priorite">Priorité</th><th class="sortable" data-k="categorie">Catégorie</th><th class="sortable" data-k="protege">Attribut protégé lu</th><th>Règle</th>
+          </tr></thead><tbody id="regles-body"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ===================== ÉTHIQUE / AI ACT ===================== -->
+      <section id="page-ethique" class="page">
+        <div class="verdict warn" id="eth-head"></div>
+        <div class="kpis" id="eth-kpis" style="grid-template-columns:repeat(4,1fr)"></div>
+        <div class="card">
+          <h3>Grille de conformité : exigences pour un système à haut risque</h3>
+          <p class="sub">Règlement (UE) 2024/1689 (AI Act) et RGPD, mis en regard de ce que fait réellement ce projet.</p>
+          <div class="tablewrap"><table><thead><tr><th>Référence</th><th>Exigence</th><th>Ce que fait le projet</th><th>Statut</th></tr></thead><tbody id="eth-body"></tbody></table></div>
+        </div>
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card"><h3>Limites à connaître</h3>
+            <ul class="tick warnlist" id="eth-limites"></ul></div>
+          <div class="card"><h3>Pour aller plus loin</h3>
+            <ul class="tick" id="eth-suite"></ul>
+            <p class="note" style="margin-top:12px">Cette page est une aide pédagogique, pas un avis juridique.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================== AIDE ===================== -->
+      <section id="page-aide" class="page">
+        <div class="help">
+          <div class="card"><h3>Idée du projet</h3>
+            <p>Un système expert trie des CV avec des règles <code>SI ... ALORS ...</code>. Le <b>système équitable</b> n'utilise jamais le genre, l'âge ni le code postal. En activant des <b>règles biaisées</b> (interrupteurs en haut à droite), on le rend discriminatoire pour démontrer qu'un système symbolique, même parfaitement explicable, peut reproduire la discrimination.</p></div>
+          <div class="card"><h3>Scénario de démonstration</h3>
+            <ol>
+              <li>Page <b>Évaluer</b> : choisissez « Candidate très qualifiée ». Décision : <b>accepté</b>.</li>
+              <li>Activez l'interrupteur <b>Genre</b> : la décision devient <b>entretien</b>. Le bandeau rouge l'explique et l'arbre de preuve montre la règle <code>B_GENRE</code>.</li>
+              <li>Répétez avec le candidat senior (biais âge) et celui de la périphérie (biais code postal).</li>
+              <li>Page <b>Audit</b> : activez les trois biais. Observez les graphiques, les alertes et le test contrefactuel.</li>
+              <li>Basculez entre « Retenus » et « Acceptés » : le biais de genre n'apparaît que sur « Acceptés ».</li>
+              <li>Page <b>Règles</b> : seules les règles rouges lisent un attribut protégé.</li>
+            </ol></div>
+          <div class="card"><h3>Lire les indicateurs</h3>
+            <ul>
+              <li><b>Taux</b> : part des candidats d'un groupe qui obtiennent l'issue (retenu = accepté ou entretien ; accepté).</li>
+              <li><b>Ratio d'impact (DI)</b> : taux du groupe défavorisé ÷ taux du groupe privilégié. Sous 0,8, la règle des quatre cinquièmes signale une discrimination potentielle.</li>
+              <li><b>p-value</b> : probabilité que l'écart observé soit dû au hasard. Sous 0,05, l'écart est significatif.</li>
+              <li><b>Test contrefactuel</b> : on recalcule chaque décision en changeant <i>uniquement</i> l'attribut protégé. Toute décision qui change prouve une discrimination directe.</li>
+            </ul>
+            <div class="formula">DI = taux(groupe défavorisé) / taux(groupe privilégié)</div></div>
+          <div class="card"><h3>Moteur d'inférence</h3>
+            <ul>
+              <li><b>Chaînage avant</b> : part des faits du CV et déclenche les règles par étape jusqu'au point fixe (4 étapes : métier, décision, défaut, finalisation).</li>
+              <li><b>Chaînage arrière</b> : part du but « decision » et remonte la chaîne des conditions ; il produit l'arbre de preuve.</li>
+              <li><b>Conflits</b> : la règle applicable de plus haute priorité l'emporte. Les deux chaînages donnent toujours la même décision (vérifié sur 3 000 candidats).</li>
+            </ul></div>
+          <div class="card"><h3>Données</h3><p>Tous les candidats sont fictifs et générés par programme avec une graine fixe : les résultats sont reproductibles.</p></div>
+        </div>
+      </section>
+
+      <p class="foot">CV Expert v2 · Données fictives · Système expert à base de règles (chaînage avant et arrière)</p>
+    </main>
+  </div>
+</div>
+<div class="loading" id="loading"><div class="spinner"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tip" id="tip"></div>
+<script src="/app.js"></script>
+</body>
+</html>

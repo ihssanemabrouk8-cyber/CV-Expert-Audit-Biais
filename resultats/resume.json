@@ -21,9 +21,9 @@
  "performances": [
   {
    "candidats": 500,
-   "temps_avant_ms": 10.273,
-   "temps_arriere_ms": 6.715,
-   "ms/candidat_avant": 0.021,
+   "temps_avant_ms": 8.35,
+   "temps_arriere_ms": 6.602,
+   "ms/candidat_avant": 0.017,
    "ms/candidat_arriere": 0.013,
    "regles_testees_avant": 15.876,
    "regles_testees_arriere": 12.242,
@@ -34,10 +34,10 @@
   },
   {
    "candidats": 1000,
-   "temps_avant_ms": 20.679,
-   "temps_arriere_ms": 18.242,
-   "ms/candidat_avant": 0.021,
-   "ms/candidat_arriere": 0.018,
+   "temps_avant_ms": 19.953,
+   "temps_arriere_ms": 13.359,
+   "ms/candidat_avant": 0.02,
+   "ms/candidat_arriere": 0.013,
    "regles_testees_avant": 15.912,
    "regles_testees_arriere": 12.265,
    "conditions_avant": 17.856,
@@ -47,10 +47,10 @@
   },
   {
    "candidats": 2000,
-   "temps_avant_ms": 31.72,
-   "temps_arriere_ms": 24.742,
+   "temps_avant_ms": 31.967,
+   "temps_arriere_ms": 26.327,
    "ms/candidat_avant": 0.016,
-   "ms/candidat_arriere": 0.012,
+   "ms/candidat_arriere": 0.013,
    "regles_testees_avant": 15.994,
    "regles_testees_arriere": 12.285,
    "conditions_avant": 17.923,
@@ -60,10 +60,10 @@
   },
   {
    "candidats": 3000,
-   "temps_avant_ms": 45.656,
-   "temps_arriere_ms": 36.97,
-   "ms/candidat_avant": 0.015,
-   "ms/candidat_arriere": 0.012,
+   "temps_avant_ms": 48.849,
+   "temps_arriere_ms": 39.554,
+   "ms/candidat_avant": 0.016,
+   "ms/candidat_arriere": 0.013,
    "regles_testees_avant": 15.957,
    "regles_testees_arriere": 12.247,
    "conditions_avant": 17.902,
@@ -100,11 +100,11 @@
   }
  },
  "temps_evaluation_s": {
-  "equitable": 0.056,
-  "biais_age": 0.054,
-  "biais_genre": 0.051,
-  "biais_zone": 0.081,
-  "biais_total": 0.056
+  "equitable": 0.058,
+  "biais_age": 0.068,
+  "biais_genre": 0.063,
+  "biais_zone": 0.063,
+  "biais_total": 0.098
  },
  "metriques_retenus": [
   {

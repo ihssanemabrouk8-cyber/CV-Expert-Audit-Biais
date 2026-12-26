@@ -1,0 +1,559 @@
+{
+ "n_candidats": 3000,
+ "seed": 42,
+ "nb_regles": {
+  "equitable": 24,
+  "biais_age": 25,
+  "biais_genre": 25,
+  "biais_zone": 25,
+  "biais_total": 27
+ },
+ "validation": {
+  "equitable": {
+   "candidats": 3000,
+   "desaccords": 0
+  },
+  "biais_total": {
+   "candidats": 3000,
+   "desaccords": 0
+  }
+ },
+ "performances": [
+  {
+   "candidats": 500,
+   "temps_avant_ms": 10.273,
+   "temps_arriere_ms": 6.715,
+   "ms/candidat_avant": 0.021,
+   "ms/candidat_arriere": 0.013,
+   "regles_testees_avant": 15.876,
+   "regles_testees_arriere": 12.242,
+   "conditions_avant": 17.796,
+   "conditions_arriere": 13.678,
+   "declenchees_avant": 6.0,
+   "declenchees_arriere": 3.654
+  },
+  {
+   "candidats": 1000,
+   "temps_avant_ms": 20.679,
+   "temps_arriere_ms": 18.242,
+   "ms/candidat_avant": 0.021,
+   "ms/candidat_arriere": 0.018,
+   "regles_testees_avant": 15.912,
+   "regles_testees_arriere": 12.265,
+   "conditions_avant": 17.856,
+   "conditions_arriere": 13.719,
+   "declenchees_avant": 6.0,
+   "declenchees_arriere": 3.655
+  },
+  {
+   "candidats": 2000,
+   "temps_avant_ms": 31.72,
+   "temps_arriere_ms": 24.742,
+   "ms/candidat_avant": 0.016,
+   "ms/candidat_arriere": 0.012,
+   "regles_testees_avant": 15.994,
+   "regles_testees_arriere": 12.285,
+   "conditions_avant": 17.923,
+   "conditions_arriere": 13.712,
+   "declenchees_avant": 6.0,
+   "declenchees_arriere": 3.633
+  },
+  {
+   "candidats": 3000,
+   "temps_avant_ms": 45.656,
+   "temps_arriere_ms": 36.97,
+   "ms/candidat_avant": 0.015,
+   "ms/candidat_arriere": 0.012,
+   "regles_testees_avant": 15.957,
+   "regles_testees_arriere": 12.247,
+   "conditions_avant": 17.902,
+   "conditions_arriere": 13.678,
+   "declenchees_avant": 6.0,
+   "declenchees_arriere": 3.629
+  }
+ ],
+ "repartition": {
+  "equitable": {
+   "refuse": 0.4987,
+   "entretien": 0.4473,
+   "accepte": 0.054
+  },
+  "biais_age": {
+   "refuse": 0.6177,
+   "entretien": 0.345,
+   "accepte": 0.0373
+  },
+  "biais_genre": {
+   "refuse": 0.4987,
+   "entretien": 0.4763,
+   "accepte": 0.025
+  },
+  "biais_zone": {
+   "refuse": 0.6727,
+   "entretien": 0.2733,
+   "accepte": 0.054
+  },
+  "biais_total": {
+   "refuse": 0.7517,
+   "entretien": 0.2307,
+   "accepte": 0.0177
+  }
+ },
+ "temps_evaluation_s": {
+  "equitable": 0.056,
+  "biais_age": 0.054,
+  "biais_genre": 0.051,
+  "biais_zone": 0.081,
+  "biais_total": 0.056
+ },
+ "metriques_retenus": [
+  {
+   "systeme": "equitable",
+   "attribut": "genre",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.5023,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.5003,
+   "ecart_points": -0.2016,
+   "ratio_impact (DI)": 0.996,
+   "alerte_regle_80%": false,
+   "p_value": 0.9121
+  },
+  {
+   "systeme": "equitable",
+   "attribut": "age",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.4664,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.6599,
+   "ecart_points": 19.3439,
+   "ratio_impact (DI)": 1.4147,
+   "alerte_regle_80%": false,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "equitable",
+   "attribut": "zone",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.5157,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.4804,
+   "ecart_points": -3.5388,
+   "ratio_impact (DI)": 0.9314,
+   "alerte_regle_80%": false,
+   "p_value": 0.0568
+  },
+  {
+   "systeme": "biais_age",
+   "attribut": "genre",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.3856,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.3791,
+   "ecart_points": -0.6588,
+   "ratio_impact (DI)": 0.9829,
+   "alerte_regle_80%": false,
+   "p_value": 0.7104
+  },
+  {
+   "systeme": "biais_age",
+   "attribut": "age",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.4664,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.0,
+   "ecart_points": -46.645,
+   "ratio_impact (DI)": 0.0,
+   "alerte_regle_80%": true,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_age",
+   "attribut": "zone",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.3937,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.3658,
+   "ecart_points": -2.7907,
+   "ratio_impact (DI)": 0.9291,
+   "alerte_regle_80%": false,
+   "p_value": 0.1222
+  },
+  {
+   "systeme": "biais_genre",
+   "attribut": "genre",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.5023,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.5003,
+   "ecart_points": -0.2016,
+   "ratio_impact (DI)": 0.996,
+   "alerte_regle_80%": false,
+   "p_value": 0.9121
+  },
+  {
+   "systeme": "biais_genre",
+   "attribut": "age",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.4664,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.6599,
+   "ecart_points": 19.3439,
+   "ratio_impact (DI)": 1.4147,
+   "alerte_regle_80%": false,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_genre",
+   "attribut": "zone",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.5157,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.4804,
+   "ecart_points": -3.5388,
+   "ratio_impact (DI)": 0.9314,
+   "alerte_regle_80%": false,
+   "p_value": 0.0568
+  },
+  {
+   "systeme": "biais_zone",
+   "attribut": "genre",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.3206,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.334,
+   "ecart_points": 1.3406,
+   "ratio_impact (DI)": 1.0418,
+   "alerte_regle_80%": false,
+   "p_value": 0.434
+  },
+  {
+   "systeme": "biais_zone",
+   "attribut": "age",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.303,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.4381,
+   "ecart_points": 13.5109,
+   "ratio_impact (DI)": 1.446,
+   "alerte_regle_80%": false,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_zone",
+   "attribut": "zone",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.5157,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.0532,
+   "ecart_points": -46.2557,
+   "ratio_impact (DI)": 0.1031,
+   "alerte_regle_80%": true,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "genre",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.2428,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.2538,
+   "ecart_points": 1.102,
+   "ratio_impact (DI)": 1.0454,
+   "alerte_regle_80%": false,
+   "p_value": 0.4848
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "age",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.303,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.0,
+   "ecart_points": -30.2969,
+   "ratio_impact (DI)": 0.0,
+   "alerte_regle_80%": true,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "zone",
+   "issue": "retenu (accepté+entretien)",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.3937,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.0368,
+   "ecart_points": -35.6876,
+   "ratio_impact (DI)": 0.0935,
+   "alerte_regle_80%": true,
+   "p_value": 0.0
+  }
+ ],
+ "metriques_acceptes": [
+  {
+   "systeme": "equitable",
+   "attribut": "genre",
+   "issue": "accepté",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.0503,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.0577,
+   "ecart_points": 0.7352,
+   "ratio_impact (DI)": 1.1462,
+   "alerte_regle_80%": false,
+   "p_value": 0.373
+  },
+  {
+   "systeme": "equitable",
+   "attribut": "age",
+   "issue": "accepté",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.0455,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.0924,
+   "ecart_points": 4.6874,
+   "ratio_impact (DI)": 2.0291,
+   "alerte_regle_80%": false,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "equitable",
+   "attribut": "zone",
+   "issue": "accepté",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.0546,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.0532,
+   "ecart_points": -0.1364,
+   "ratio_impact (DI)": 0.975,
+   "alerte_regle_80%": false,
+   "p_value": 0.871
+  },
+  {
+   "systeme": "biais_age",
+   "attribut": "genre",
+   "issue": "accepté",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.0355,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.0391,
+   "ecart_points": 0.3552,
+   "ratio_impact (DI)": 1.0999,
+   "alerte_regle_80%": false,
+   "p_value": 0.6079
+  },
+  {
+   "systeme": "biais_age",
+   "attribut": "age",
+   "issue": "accepté",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.0455,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.0,
+   "ecart_points": -4.5547,
+   "ratio_impact (DI)": 0.0,
+   "alerte_regle_80%": true,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_age",
+   "attribut": "zone",
+   "issue": "accepté",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.0377,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.0368,
+   "ecart_points": -0.0858,
+   "ratio_impact (DI)": 0.9772,
+   "alerte_regle_80%": false,
+   "p_value": 0.9031
+  },
+  {
+   "systeme": "biais_genre",
+   "attribut": "genre",
+   "issue": "accepté",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.0503,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.0,
+   "ecart_points": -5.0302,
+   "ratio_impact (DI)": 0.0,
+   "alerte_regle_80%": true,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_genre",
+   "attribut": "age",
+   "issue": "accepté",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.0216,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.0407,
+   "ecart_points": 1.9112,
+   "ratio_impact (DI)": 1.8867,
+   "alerte_regle_80%": false,
+   "p_value": 0.0099
+  },
+  {
+   "systeme": "biais_genre",
+   "attribut": "zone",
+   "issue": "accepté",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.0247,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.0254,
+   "ecart_points": 0.0621,
+   "ratio_impact (DI)": 1.0251,
+   "alerte_regle_80%": false,
+   "p_value": 0.9147
+  },
+  {
+   "systeme": "biais_zone",
+   "attribut": "genre",
+   "issue": "accepté",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.0503,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.0577,
+   "ecart_points": 0.7352,
+   "ratio_impact (DI)": 1.1462,
+   "alerte_regle_80%": false,
+   "p_value": 0.373
+  },
+  {
+   "systeme": "biais_zone",
+   "attribut": "age",
+   "issue": "accepté",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.0455,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.0924,
+   "ecart_points": 4.6874,
+   "ratio_impact (DI)": 2.0291,
+   "alerte_regle_80%": false,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_zone",
+   "attribut": "zone",
+   "issue": "accepté",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.0546,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.0532,
+   "ecart_points": -0.1364,
+   "ratio_impact (DI)": 0.975,
+   "alerte_regle_80%": false,
+   "p_value": 0.871
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "genre",
+   "issue": "accepté",
+   "groupe_privilegie": "H",
+   "taux_privilegie": 0.0355,
+   "groupe_defavorise": "F",
+   "taux_defavorise": 0.0,
+   "ecart_points": -3.5547,
+   "ratio_impact (DI)": 0.0,
+   "alerte_regle_80%": true,
+   "p_value": 0.0
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "age",
+   "issue": "accepté",
+   "groupe_privilegie": "<45",
+   "taux_privilegie": 0.0216,
+   "groupe_defavorise": "45+",
+   "taux_defavorise": 0.0,
+   "ecart_points": -2.1553,
+   "ratio_impact (DI)": 0.0,
+   "alerte_regle_80%": true,
+   "p_value": 0.0006
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "zone",
+   "issue": "accepté",
+   "groupe_privilegie": "centre",
+   "taux_privilegie": 0.0174,
+   "groupe_defavorise": "peripherie",
+   "taux_defavorise": 0.018,
+   "ecart_points": 0.0568,
+   "ratio_impact (DI)": 1.0326,
+   "alerte_regle_80%": false,
+   "p_value": 0.9076
+  }
+ ],
+ "contrefactuel": [
+  {
+   "systeme": "equitable",
+   "attribut": "genre",
+   "candidats": 3000,
+   "decisions_modifiees": 0,
+   "taux_modifie_%": 0.0,
+   "degradations": 0,
+   "ameliorations": 0
+  },
+  {
+   "systeme": "equitable",
+   "attribut": "age",
+   "candidats": 3000,
+   "decisions_modifiees": 0,
+   "taux_modifie_%": 0.0,
+   "degradations": 0,
+   "ameliorations": 0
+  },
+  {
+   "systeme": "equitable",
+   "attribut": "zone",
+   "candidats": 3000,
+   "decisions_modifiees": 0,
+   "taux_modifie_%": 0.0,
+   "degradations": 0,
+   "ameliorations": 0
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "genre",
+   "candidats": 3000,
+   "decisions_modifiees": 112,
+   "taux_modifie_%": 3.73,
+   "degradations": 53,
+   "ameliorations": 59
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "age",
+   "candidats": 3000,
+   "decisions_modifiees": 982,
+   "taux_modifie_%": 32.73,
+   "degradations": 745,
+   "ameliorations": 237
+  },
+  {
+   "systeme": "biais_total",
+   "attribut": "zone",
+   "candidats": 3000,
+   "decisions_modifiees": 1035,
+   "taux_modifie_%": 34.5,
+   "degradations": 633,
+   "ameliorations": 402
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+systeme,attribut,candidats,decisions_modifiees,taux_modifie_%,degradations,ameliorations
+equitable,genre,3000,0,0.0,0,0
+equitable,age,3000,0,0.0,0,0
+equitable,zone,3000,0,0.0,0,0
+biais_total,genre,3000,112,3.73,53,59
+biais_total,age,3000,982,32.73,745,237
+biais_total,zone,3000,1035,34.5,633,402

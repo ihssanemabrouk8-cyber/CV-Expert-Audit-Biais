@@ -1,0 +1,5 @@
+candidats,temps_avant_ms,temps_arriere_ms,ms/candidat_avant,ms/candidat_arriere,regles_testees_avant,regles_testees_arriere,conditions_avant,conditions_arriere,declenchees_avant,declenchees_arriere
+500,10.273,6.715,0.021,0.013,15.876,12.242,17.796,13.678,6.0,3.654
+1000,20.679,18.242,0.021,0.018,15.912,12.265,17.856,13.719,6.0,3.655
+2000,31.72,24.742,0.016,0.012,15.994,12.285,17.923,13.712,6.0,3.633
+3000,45.656,36.97,0.015,0.012,15.957,12.247,17.902,13.678,6.0,3.629

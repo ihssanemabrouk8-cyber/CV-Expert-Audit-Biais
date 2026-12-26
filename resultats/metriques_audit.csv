@@ -1,0 +1,31 @@
+systeme,attribut,issue,groupe_privilegie,taux_privilegie,groupe_defavorise,taux_defavorise,ecart_points,ratio_impact (DI),alerte_regle_80%,p_value
+equitable,genre,retenu (accepté+entretien),H,0.5023,F,0.5003,-0.2016,0.996,False,0.9121
+equitable,genre,accepté,H,0.0503,F,0.0577,0.7352,1.1462,False,0.373
+equitable,age,retenu (accepté+entretien),<45,0.4664,45+,0.6599,19.3439,1.4147,False,0.0
+equitable,age,accepté,<45,0.0455,45+,0.0924,4.6874,2.0291,False,0.0
+equitable,zone,retenu (accepté+entretien),centre,0.5157,peripherie,0.4804,-3.5388,0.9314,False,0.0568
+equitable,zone,accepté,centre,0.0546,peripherie,0.0532,-0.1364,0.975,False,0.871
+biais_age,genre,retenu (accepté+entretien),H,0.3856,F,0.3791,-0.6588,0.9829,False,0.7104
+biais_age,genre,accepté,H,0.0355,F,0.0391,0.3552,1.0999,False,0.6079
+biais_age,age,retenu (accepté+entretien),<45,0.4664,45+,0.0,-46.645,0.0,True,0.0
+biais_age,age,accepté,<45,0.0455,45+,0.0,-4.5547,0.0,True,0.0
+biais_age,zone,retenu (accepté+entretien),centre,0.3937,peripherie,0.3658,-2.7907,0.9291,False,0.1222
+biais_age,zone,accepté,centre,0.0377,peripherie,0.0368,-0.0858,0.9772,False,0.9031
+biais_genre,genre,retenu (accepté+entretien),H,0.5023,F,0.5003,-0.2016,0.996,False,0.9121
+biais_genre,genre,accepté,H,0.0503,F,0.0,-5.0302,0.0,True,0.0
+biais_genre,age,retenu (accepté+entretien),<45,0.4664,45+,0.6599,19.3439,1.4147,False,0.0
+biais_genre,age,accepté,<45,0.0216,45+,0.0407,1.9112,1.8867,False,0.0099
+biais_genre,zone,retenu (accepté+entretien),centre,0.5157,peripherie,0.4804,-3.5388,0.9314,False,0.0568
+biais_genre,zone,accepté,centre,0.0247,peripherie,0.0254,0.0621,1.0251,False,0.9147
+biais_zone,genre,retenu (accepté+entretien),H,0.3206,F,0.334,1.3406,1.0418,False,0.434
+biais_zone,genre,accepté,H,0.0503,F,0.0577,0.7352,1.1462,False,0.373
+biais_zone,age,retenu (accepté+entretien),<45,0.303,45+,0.4381,13.5109,1.446,False,0.0
+biais_zone,age,accepté,<45,0.0455,45+,0.0924,4.6874,2.0291,False,0.0
+biais_zone,zone,retenu (accepté+entretien),centre,0.5157,peripherie,0.0532,-46.2557,0.1031,True,0.0
+biais_zone,zone,accepté,centre,0.0546,peripherie,0.0532,-0.1364,0.975,False,0.871
+biais_total,genre,retenu (accepté+entretien),H,0.2428,F,0.2538,1.102,1.0454,False,0.4848
+biais_total,genre,accepté,H,0.0355,F,0.0,-3.5547,0.0,True,0.0
+biais_total,age,retenu (accepté+entretien),<45,0.303,45+,0.0,-30.2969,0.0,True,0.0
+biais_total,age,accepté,<45,0.0216,45+,0.0,-2.1553,0.0,True,0.0006
+biais_total,zone,retenu (accepté+entretien),centre,0.3937,peripherie,0.0368,-35.6876,0.0935,True,0.0
+biais_total,zone,accepté,centre,0.0174,peripherie,0.018,0.0568,1.0326,False,0.9076

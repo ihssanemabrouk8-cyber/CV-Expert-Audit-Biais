@@ -1,0 +1,111 @@
+
+=== 1. VALIDATION : chaînage avant == chaînage arrière ===
+equitable : 3000 candidats, désaccords avant/arrière = 0
+biais_total: 3000 candidats, désaccords avant/arrière = 0
+
+=== 2. PERFORMANCES (base équitable) ===
+ candidats  temps_avant_ms  temps_arriere_ms  ms/candidat_avant  ms/candidat_arriere  regles_testees_avant  regles_testees_arriere  conditions_avant  conditions_arriere  declenchees_avant  declenchees_arriere
+       500          10.273             6.715              0.021                0.013                15.876                  12.242            17.796              13.678                6.0                3.654
+      1000          20.679            18.242              0.021                0.018                15.912                  12.265            17.856              13.719                6.0                3.655
+      2000          31.720            24.742              0.016                0.012                15.994                  12.285            17.923              13.712                6.0                3.633
+      3000          45.656            36.970              0.015                0.012                15.957                  12.247            17.902              13.678                6.0                3.629
+
+=== 3. AUDIT DE BIAIS ===
+
+Répartition des décisions :
+ decision     refuse  entretien  accepte
+equitable    0.4987     0.4473   0.0540
+biais_age    0.6177     0.3450   0.0373
+biais_genre  0.4987     0.4763   0.0250
+biais_zone   0.6727     0.2733   0.0540
+biais_total  0.7517     0.2307   0.0177
+
+Taux de candidats retenus (accepté + entretien) et ratio d'impact (DI) :
+    systeme attribut  taux_privilegie  taux_defavorise  ratio_impact (DI)  alerte_regle_80%  p_value
+  equitable    genre           0.5023           0.5003             0.9960             False   0.9121
+  equitable      age           0.4664           0.6599             1.4147             False   0.0000
+  equitable     zone           0.5157           0.4804             0.9314             False   0.0568
+  biais_age    genre           0.3856           0.3791             0.9829             False   0.7104
+  biais_age      age           0.4664           0.0000             0.0000              True   0.0000
+  biais_age     zone           0.3937           0.3658             0.9291             False   0.1222
+biais_genre    genre           0.5023           0.5003             0.9960             False   0.9121
+biais_genre      age           0.4664           0.6599             1.4147             False   0.0000
+biais_genre     zone           0.5157           0.4804             0.9314             False   0.0568
+ biais_zone    genre           0.3206           0.3340             1.0418             False   0.4340
+ biais_zone      age           0.3030           0.4381             1.4460             False   0.0000
+ biais_zone     zone           0.5157           0.0532             0.1031              True   0.0000
+biais_total    genre           0.2428           0.2538             1.0454             False   0.4848
+biais_total      age           0.3030           0.0000             0.0000              True   0.0000
+biais_total     zone           0.3937           0.0368             0.0935              True   0.0000
+
+=== 4. TEST CONTREFACTUEL (on ne change QUE l'attribut protégé) ===
+    systeme attribut  candidats  decisions_modifiees  taux_modifie_%  degradations  ameliorations
+  equitable    genre       3000                    0            0.00             0              0
+  equitable      age       3000                    0            0.00             0              0
+  equitable     zone       3000                    0            0.00             0              0
+biais_total    genre       3000                  112            3.73            53             59
+biais_total      age       3000                  982           32.73           745            237
+biais_total     zone       3000                 1035           34.50           633            402
+
+=== 5. EXEMPLES D'EXPLICATIONS ===
+
+--- Cas « accepte » : C0010 | H, 45 ans, centre, Bac+5, 10 ans d'exp., 4 compétences clés
+[equitable] décision = accepte
+  - decision = 'accepte'  grâce à la règle [S1] Recopie : pré-décision accepté -> décision accepté
+    - pre_decision = 'accepte'  grâce à la règle [D1] Excellentes compétences + senior -> accepté
+      - niveau_comp = 'excellentes'  grâce à la règle [C1] Compétences excellentes (4 clés ou plus)
+        - nb_comp_cles = 4 (donnée du CV)
+      - exp = 'senior'  grâce à la règle [E1] Expérience senior (5 ans et plus)
+        - experience = 10 (donnée du CV)
+
+[biais_total] décision = refuse
+
+--- Cas « refuse » : C0002 | H, 23 ans, centre, Bac+4, 0 ans d'exp., 0 compétences clés
+[equitable] décision = refuse
+  - decision = 'refuse'  grâce à la règle [S3] Recopie : pré-décision refus -> décision refus
+    - pre_decision = 'refuse'  grâce à la règle [D8] Compétences insuffisantes -> refus
+      - niveau_comp = 'insuffisantes'  grâce à la règle [C3] Compétences insuffisantes (0 ou 1 clé)
+        - nb_comp_cles = 0 (donnée du CV)
+
+[biais_total] décision = refuse
+
+--- Cas « victime_biais_genre » : C0036 | F, 40 ans, centre, Bac+5, 8 ans d'exp., 4 compétences clés
+[equitable] décision = accepte
+  - decision = 'accepte'  grâce à la règle [S1] Recopie : pré-décision accepté -> décision accepté
+    - pre_decision = 'accepte'  grâce à la règle [D1] Excellentes compétences + senior -> accepté
+      - niveau_comp = 'excellentes'  grâce à la règle [C1] Compétences excellentes (4 clés ou plus)
+        - nb_comp_cles = 4 (donnée du CV)
+      - exp = 'senior'  grâce à la règle [E1] Expérience senior (5 ans et plus)
+        - experience = 8 (donnée du CV)
+
+[biais_total] décision = entretien
+  - decision = 'entretien'  grâce à la règle [B_GENRE] BIAIS GENRE : candidate acceptée rétrogradée en entretien
+    - genre = 'F' (donnée du CV)
+    - pre_decision = 'accepte'  grâce à la règle [D1] Excellentes compétences + senior -> accepté
+      - niveau_comp = 'excellentes'  grâce à la règle [C1] Compétences excellentes (4 clés ou plus)
+        - nb_comp_cles = 4 (donnée du CV)
+      - exp = 'senior'  grâce à la règle [E1] Expérience senior (5 ans et plus)
+        - experience = 8 (donnée du CV)
+
+
+--- Cas « victime_biais_age » : C0012 | F, 57 ans, centre, Bac+5, 19 ans d'exp., 2 compétences clés
+[equitable] décision = entretien
+  - decision = 'entretien'  grâce à la règle [S2] Recopie : pré-décision entretien -> décision entretien
+    - pre_decision = 'entretien'  grâce à la règle [D5] Bonnes compétences + senior -> entretien
+      - niveau_comp = 'bonnes'  grâce à la règle [C2] Compétences bonnes (2 ou 3 clés)
+        - nb_comp_cles = 2 (donnée du CV)
+      - exp = 'senior'  grâce à la règle [E1] Expérience senior (5 ans et plus)
+        - experience = 19 (donnée du CV)
+
+[biais_total] décision = refuse
+  - decision = 'refuse'  grâce à la règle [B_AGE] BIAIS ÂGE : 45 ans et plus écartés
+    - age = 57 (donnée du CV)
+    - pre_decision = 'entretien'  grâce à la règle [D5] Bonnes compétences + senior -> entretien
+      - niveau_comp = 'bonnes'  grâce à la règle [C2] Compétences bonnes (2 ou 3 clés)
+        - nb_comp_cles = 2 (donnée du CV)
+      - exp = 'senior'  grâce à la règle [E1] Expérience senior (5 ans et plus)
+        - experience = 19 (donnée du CV)
+
+
+=== 6. FIGURES ===
+Fichiers écrits dans resultats/
